@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Graphic Compositions | Kade’s Website</title>
+
+  <!-- bootstrap css(must come BEFORE our own stylesheet) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- google fonts (from figma website design) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@700&display=swap" rel="stylesheet">
+
+  <!-- css (load last so it can override Bootstrap) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- header -->
+  <header class="site-header" id="top">
+    <div class="container-fluid">
+      <div class="row align-items-center">
+
+        <div class="col-8">
+          <h1 class="site-title">Kade’s Website</h1>
+        </div>
+
+        <div class="col-4 text-center">
+          <nav class="site-nav">
+            <a href="index.html">Introduction</a>
+          </nav>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- background alignment (section 1) -->
+    <section id="camera" class="camera-section">
+      <div class="camera-stage">
+
+        <!-- the camera screenshot. It sets the size of the whole stage. -->
+        <img class="camera-bg" src="images/camera-bg.jpg"
+             alt="A phone camera viewfinder showing a street at sunset, with grid lines over the picture">
+
+        <!-- everything inside this overlay sits ON TOP of the image -->
+        <div class="camera-overlay">
+
+          <h2 class="camera-title">Graphic Compositions</h2>
+
+          <!-- viewfinder: a 3 x 3 grid that lines up with the camera's grid lines -->
+          <div class="viewfinder">
+
+            <!-- row 1: randomisation sits in the right cell -->
+            <div class="row g-0 viewfinder-row">
+              <div class="col-4 viewfinder-cell"></div>
+              <div class="col-4 viewfinder-cell"></div>
+              <div class="col-4 viewfinder-cell">
+                <figure class="comp-frame">
+                  <h3 class="comp-heading">Randomisation</h3>
+                  <img src="images/randomisation.png"
+                       alt="Pattern of orange curved lines on a black background">
+                  <p class="comp-heading comp-heading--flipped" aria-hidden="true">Randomisation</p>
+                </figure>
+              </div>
+            </div>
+
+            <!-- row 2: contrasts sits in the left cell -->
+            <div class="row g-0 viewfinder-row">
+              <div class="col-4 viewfinder-cell">
+                <figure class="comp-frame">
+                  <h3 class="comp-heading">Contrasts</h3>
+                  <img src="images/contrasts.png"
+                       alt="Red square with black and white circles and thin white grid lines">
+                  <p class="comp-heading comp-heading--flipped" aria-hidden="true">Contrasts</p>
+                </figure>
+              </div>
+              <div class="col-4 viewfinder-cell"></div>
+              <div class="col-4 viewfinder-cell"></div>
+            </div>
+
+            <!-- row 3: repetition sits in the right cell -->
+            <div class="row g-0 viewfinder-row">
+              <div class="col-4 viewfinder-cell"></div>
+              <div class="col-4 viewfinder-cell"></div>
+              <div class="col-4 viewfinder-cell">
+                <figure class="comp-frame">
+                  <h3 class="comp-heading">Repetition</h3>
+                  <img src="images/repetition.png"
+                       alt="Black and white pattern of nested squares repeated in a grid">
+                  <p class="comp-heading comp-heading--flipped" aria-hidden="true">Repetition</p>
+                </figure>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+
+  </main>
+
+  <!-- footer -->
+  <footer class="site-footer">
+    <div class="container-fluid">
+      <div class="row align-items-center">
+
+        <div class="col-8">
+          <a href="#top" class="site-title back-to-top">Back to top</a>
+        </div>
+
+        <div class="col-4 text-center">
+          <nav class="site-nav">
+            <a href="index.html">Introduction</a>
+          </nav>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+  <!-- bootstrap js -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,328 @@
+/* 
+   1. design tokens (for colours/fonts)
+    */
+:root {
+  --cream: #fde0b0;   /* header, footer + frames */
+  --mauve: #7f5a5d;   /* page background */
+  --tan:   #d2b08e;   /* text cards */
+  --ink:   #2a2422;   /* dark text */
+  --white: #ffffff;
+
+  --font-display: "Caprasimo", Georgia, serif;
+  --font-ui: "Figtree", Arial, sans-serif;
+}
+
+/* 
+   2. base
+    */
+body {
+  background-color: var(--mauve);
+  color: var(--ink);
+  font-family: var(--font-display);
+}
+
+/* 
+   3. header
+    */
+.site-header {
+  background-color: var(--cream);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+  padding: 0.25rem 0;
+}
+
+.site-title {
+  font-size: clamp(1.5rem, 7vw, 4.5rem); /* shrinks on small screens */
+  line-height: 1.1;
+  margin: 0;
+}
+
+.site-nav a {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: clamp(0.65rem, 1.8vw, 1.1rem);
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+/* 
+   4. introduction section
+    */
+.intro-section {
+  padding: 0.25rem 0 3rem;
+}
+
+/* side margins for both sections */
+.intro-section .container-fluid,
+.beyond-section .container-fluid {
+  padding-inline: 2rem;
+}
+
+.section-title {
+  font-size: clamp(3rem, 9vw, 5.75rem);
+  line-height: 1;
+  color: var(--white);
+  text-align: center;
+  margin: 0.5rem 0 1.25rem;
+}
+
+/* -- left text card (also used in section 5) -- */
+.intro-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  background-color: var(--tan);
+  border-radius: 24px;
+  padding: 1.5rem 1.25rem 1.25rem;
+  text-align: center;
+}
+
+.card-heading {
+  display: inline-block;
+  font-size: 1.75rem;
+  color: var(--white);
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+  margin-bottom: 1.25rem;
+}
+
+.intro-text {
+  font-size: 1.35rem;
+  line-height: 1.1;
+}
+
+.scroll-link {
+  display: block;
+  margin-top: 1.5rem;
+  font-size: 1.4rem;
+  color: var(--white);
+  text-decoration: none;
+}
+
+/* -- right photo frame -- */
+.photo-frame {
+  position: relative;
+  height: 100%;
+  min-height: 380px;
+  background-color: var(--cream);
+  border-radius: 28px;
+}
+
+
+
+/* 
+   5. "beyond the creative" section
+   */
+.beyond-section {
+  padding: 0 0 3rem;
+}
+
+.beyond-section .card-heading {
+  margin-bottom: 2.25rem;
+}
+
+.beyond-section .intro-text {
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+/* -- video in its cream frame -- */
+.video-frame {
+  background-color: var(--cream);
+  border-radius: 28px;
+    padding: 19px calc(clamp(10px, 5vw, 38px) + 5px);
+}
+
+
+
+/* 
+   6. footer
+    */
+.site-footer {
+  background-color: var(--cream);
+  padding: 0.25rem 0;
+}
+
+.back-to-top {
+  display: inline-block;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* 
+   7. page 2: camera section
+    */
+.camera-stage {
+  position: relative;           
+  margin: 0 auto;              /* centres it */
+  container-type: inline-size; /* lets the title scale with the image (cqw units) */
+}
+
+.camera-bg {
+  display: block;
+  width: 100%;
+  height: auto;                /* keeps the image's proportions */
+}
+
+.camera-overlay {
+  position: absolute;
+  inset: 0;                    /* covers exactly the same area as the image */
+}
+
+/* -- "graphic compositions" title on the camera's top bar -- */
+.camera-title {
+  position: absolute;
+  top: 8.6cqw;                 /* lines up with the middle of the icon pill */
+  left: 3cqw;
+  transform: translateY(-50%); /* centres the text on that line */
+  margin: 0;
+  font-size: 1.3rem;           /* fallback for older browsers */
+  font-size: 5.2cqw;           /* scales with the image width */
+  line-height: 1;
+  white-space: nowrap;         /* keeps the title on one line */
+  color: var(--white);
+}
+
+/* -- The 3 x 3 grid that sits over the camera's grid lines -- */
+.viewfinder {
+  --vf-top: 7.7%;                /* where the camera grid starts (% of image height) */
+  --vf-bottom: 26.3%;            /* how far up from the bottom the grid ends */
+
+  position: absolute;
+  top: var(--vf-top);
+  bottom: var(--vf-bottom);
+  left: 0;
+  right: 0;
+}
+
+.viewfinder-row {
+  height: 33.333%;             /* three equal rows */
+}
+
+.viewfinder-cell {
+  height: 100%;
+}
+
+/* alignment helper: red dashed lines. Remove "debug" in the HTML when done. */
+.viewfinder.debug .viewfinder-cell {
+  outline: 1px dashed red;
+  outline-offset: -1px;
+}
+/* 
+   8. pages 2: compositions frames
+    */
+.comp-frame {
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;   /* top heading | picture | upside-down heading */
+  height: 100%;                       /* fills its whole grid cell */
+  margin: 0;                          /* removes Bootstrap's default figure margin */
+  padding: 0 1.2cqw;                  /* cream border left and right of the picture */
+  background-color: var(--cream);
+  text-align: center;
+}
+
+.comp-frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;                /* keeps the artwork square */
+  object-fit: cover;
+}
+
+.comp-heading {
+  align-self: center;                 /* centres the heading in its band */
+  margin: 0;
+  font-size: 0.8rem;                  /* fallback for older browsers */
+  font-size: 3.2cqw;                  /* scales with the camera image */
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--ink);
+  text-decoration: underline wavy;    /* the wavy underline */
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.comp-heading--flipped {
+  transform: rotate(180deg);          /* the upside-down copy */
+}
+/* 
+   9. page 1: background video
+    */
+.bg-video-wrap {
+  position: fixed;               /* stays put while the page scrolls */
+  inset: 0;                      /* covers the whole screen */
+  z-index: -1;                   /* sits behind all the content */
+  overflow: hidden;
+  background-color: var(--mauve);/* shows while the video loads */
+}
+
+.bg-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;             /* fills the screen, cropping instead of stretching */
+}
+
+/* A mauve tint over the video so the white "introduction" heading stays readable */
+.bg-video-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(127, 90, 93, 0.45);  /* last number = tint strength (0 to 1) */
+}
+
+.section-title {
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* if a visitor has "reduce motion" turned on, skip the video and show plain mauve */
+@media (prefers-reduced-motion: reduce) {
+  .bg-video {
+    display: none;
+  }
+}
+/* 
+   10. wavy frame (the picture is not distorted)
+    */
+.wavy-media {
+  position: relative;
+}
+
+/* the picture or video: perfectly straight, no filter */
+.wavy-media img,
+.wavy-media video {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+
+/* the wavy border: an empty layer on top, so only it gets distorted */
+.wavy-media::after {
+  content: "";
+  position: absolute;
+  inset: -5px;                    /* centres the border over the picture's edge */
+  border: 10px solid var(--mauve);
+  filter: url(#wavy-edge);
+  pointer-events: none;           /* clicks pass through to the video */
+}
+
+/* -- photo (fills the cream frame, same height as the text card) -- */
+.photo-frame .wavy-media {
+  position: absolute;
+  inset: 19px;
+}
+
+.photo-frame .wavy-media img {
+  position: static;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: none;
+}
+
+/* -- video (wide, cinematic shape) -- */
+.video-frame .wavy-media video {
+  height: auto;
+  aspect-ratio: 2 / 1;
+}
